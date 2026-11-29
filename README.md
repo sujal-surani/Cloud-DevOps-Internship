@@ -31,7 +31,7 @@ A hands-on DevOps & Cloud Engineering portfolio documenting the progressive buil
 - Containerized the **Employee Management Web Application** using a lightweight `nginx:alpine` Dockerfile and multi-container `docker-compose.yml` (Web + PostgreSQL).
 - Provisioned the target AWS EC2 Ubuntu 24.04 server and ED25519 SSH key pair using **Terraform**.
 - Built an automated **GitHub Actions CI/CD pipeline** (`.github/workflows/deploy.yml`) that validates code, builds and pushes versioned images (`:latest` and `:<sha>`) to **Docker Hub**, and deploys to EC2 via SSH with automatic `:previous` rollback tagging.
-- Included rollback automation (`scripts/rollback.sh`), architecture diagram, full documentation, 8 verification screenshots, and `Deployment_Report.pdf`.
+- Included architecture diagram, full documentation, 8 verification screenshots, and `Deployment_Report.pdf`.
 - **Directory:** [`Task-3-Docker-and-CICD/`](./Task-3-Docker-and-CICD/)
 
 ---
