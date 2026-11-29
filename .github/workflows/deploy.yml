@@ -75,3 +75,4 @@ jobs:
 
             echo "Deployment complete. Running containers:"
             docker ps --filter "name=employee-web"
+            
