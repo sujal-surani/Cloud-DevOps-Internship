@@ -1,0 +1,7 @@
+terraform/
+docs/
+screenshots/
+diagrams/
+scripts/
+*.md
+.git

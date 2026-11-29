@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Management Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Employee Management System</h1>
+      <span class="badge">v1.0 — Dockerized</span>
+    </header>
+
+    <form id="emp-form">
+      <input type="text" id="emp-name" placeholder="Full Name" required />
+      <input type="text" id="emp-role" placeholder="Role (e.g. DevOps Engineer)" required />
+      <input type="text" id="emp-dept" placeholder="Department" required />
+      <button type="submit">Add Employee</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Role</th>
+          <th>Department</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="emp-list"></tbody>
+    </table>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
