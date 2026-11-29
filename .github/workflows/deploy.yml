@@ -19,10 +19,10 @@ jobs:
 
       - name: Validate Application Files
         run: |
-          test -f Tasks-3-Docker-and-CICD/app/index.html
-          test -f Tasks-3-Docker-and-CICD/app/styles.css
-          test -f Tasks-3-Docker-and-CICD/app/app.js
-          test -f Tasks-3-Docker-and-CICD/docker/Dockerfile
+          test -f /Tasks-3-Docker-and-CICD/app/index.html
+          test -f /Tasks-3-Docker-and-CICD/app/styles.css
+          test -f /Tasks-3-Docker-and-CICD/app/app.js
+          test -f /Tasks-3-Docker-and-CICD/docker/Dockerfile
           echo "All required app and Docker files verified"
 
       - name: Log in to DockerHub
