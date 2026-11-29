@@ -5,8 +5,8 @@ on:
     branches:
       - main
     paths:
-      - "Tasks-3-Docker-and-CICD/app/**"
-      - "Tasks-3-Docker-and-CICD/docker/**"
+      - "Task-3-Docker-and-CICD/app/**"
+      - "Task-3-Docker-and-CICD/docker/**"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
