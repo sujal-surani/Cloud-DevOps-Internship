@@ -47,3 +47,31 @@ jobs:
 
     steps:
       - name: Deploy Container to AWS EC2 via SSH
+        uses : appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY}}
+          script: |
+            set -e
+            IMAGE="${{ secrets.DOCKER_USERNAME }}/employee-web:latest"
+
+            echo "Pulling latest image : $IMAGE"
+            docker pull "$IMAGE"
+
+            if docker ps -a --format '{{.Names}}' | grep -q '^employee-web$'; then
+              CURRENT_IMAGE=$(docker inspect --format='{{.Image}}' employee-web)
+              docker tag "$CURRENT_IMAGE" "${{ secrets.DOCKER_USERNAME }}/employee-web:previous" || true
+              docker stop employee-web || true
+              docker rm employee-web || true
+            fi
+
+            echo "Starting new container..."
+            docker run -d \
+              --name employee-web \
+              --restart unless-stopped \
+              -p 80:80 \
+              "$IMAGE"
+
+            echo "Deployment complete. Running containers:"
+            docker ps --filter "name=employee-web"
