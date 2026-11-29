@@ -1,24 +1,85 @@
-# Cloud & DevOps Infrastructure Engineering
+# Cloud Computing & DevOps Internship
 
-A hands-on engineering repository documenting production-aligned cloud architectures, Linux system administration, automation scripts, and infrastructure security practices.
+A hands-on DevOps & Cloud Engineering portfolio documenting the progressive build of an **Enterprise Cloud-Native Web Application Deployment Platform** 
 
-## Projects
+---
 
-| Project | Focus Area | Key Technologies | Status |
+## Internship Roadmap & Progress
+
+| Task | Module | Key Technologies | Status |
 | :--- | :--- | :--- | :--- |
-| [Linux & Git Foundations](./Task-1-Linux-and-Git/README.md) | System administration, shell scripting, and version control workflows | Linux, Bash, Git | Completed |
-| [AWS Cloud Infrastructure Provisioning](./Task-2-AWS-Infrastructure/README.md) | Secure VPC networking, IAM least privilege, EC2 web hosting, S3 static hosting, and CloudWatch observability (`ap-south-1`) | AWS (IAM, VPC, EC2, S3, CloudWatch, SNS), Nginx, Draw.io | Completed |
+| **Task 1** | [Linux, Networking & Git](./Task-1-Linux-and-Git/) | Ubuntu Linux, Bash Scripting, SSH, Git, GitHub | Completed |
+| **Task 2** | [AWS Cloud Infrastructure](./Task-2-AWS-Infrastructure/) | AWS IAM, VPC, Subnets, EC2, Security Groups, Nginx, S3, CloudWatch | Completed |
+| **Task 3** | [Docker Containerization & GitHub Actions CI/CD](./Task-3-Docker-and-CICD/) | Docker, Docker Compose, Docker Hub, GitHub Actions, Terraform, AWS EC2 | Completed |
+---
+
+## Completed Tasks Overview
+
+### Task 1 — Linux, Networking & Git
+- Configured Ubuntu Linux development environment, SSH authentication, and Git workflows.
+- Built Bash automation scripts (`project_setup.sh`, `deploy.sh`) for environment initialization and deployments.
+- Documented setup procedures, troubleshooting notes, and CLI verification screenshots.
+- **Directory:** [`Task-1-Linux-and-Git/`](./Task-1-Linux-and-Git/)
+
+### Task 2 — AWS Cloud Infrastructure
+- Architected a secure AWS environment using IAM least-privilege users, custom VPC, public/private subnets, Internet Gateway, and Route Tables.
+- Provisioned and configured an Ubuntu EC2 web server running Nginx, hosted a versioned S3 static site, and set up CloudWatch dashboards and alarms.
+- Delivered architecture diagrams, cost estimation, and a full `Infrastructure_Report.pdf`.
+- **Directory:** [`Task-2-AWS-Infrastructure/`](./Task-2-AWS-Infrastructure/)
+
+### Task 3 — Docker Containerization & GitHub Actions CI/CD
+- Containerized the **Employee Management Web Application** using a lightweight `nginx:alpine` Dockerfile and multi-container `docker-compose.yml` (Web + PostgreSQL).
+- Provisioned the target AWS EC2 Ubuntu 24.04 server and ED25519 SSH key pair using **Terraform**.
+- Built an automated **GitHub Actions CI/CD pipeline** (`.github/workflows/deploy.yml`) that validates code, builds and pushes versioned images (`:latest` and `:<sha>`) to **Docker Hub**, and deploys to EC2 via SSH with automatic `:previous` rollback tagging.
+- Included rollback automation (`scripts/rollback.sh`), architecture diagram, full documentation, 8 verification screenshots, and `Deployment_Report.pdf`.
+- **Directory:** [`Task-3-Docker-and-CICD/`](./Task-3-Docker-and-CICD/)
+
+---
+
+## Repository Structure
+
+```text
+Cloud-DevOps-Internship/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml                # GitHub Actions CI/CD pipeline (Task 3)
+├── Task-1-Linux-and-Git/
+│   ├── docs/
+│   ├── scripts/
+│   ├── screenshots/
+│   └── README.md
+├── Task-2-AWS-Infrastructure/
+│   ├── diagrams/
+│   ├── docs/
+│   ├── scripts/
+│   ├── screenshots/
+│   ├── Infrastructure_Report.pdf
+│   └── README.md
+├── Task-3-Docker-and-CICD/
+│   ├── app/                          # Employee Management Web Application
+│   ├── docker/                       # Dockerfile & docker-compose.yml
+│   ├── terraform/                    # EC2 & Security Group IaC
+│   ├── scripts/                      # Rollback automation script
+│   ├── docs/                         # Docker, CI/CD, Deployment & Troubleshooting guides
+│   ├── diagrams/                     # CI/CD Architecture Diagram
+│   ├── screenshots/                  # 8 end-to-end verification screenshots
+│   ├── Deployment_Report.pdf
+│   └── README.md
+├── .gitignore
+└── README.md
+```
+
+---
 
 ## Core Tech Stack
-* **Cloud Platform:** Amazon Web Services (IAM, VPC, EC2, EBS, S3, CloudWatch, SNS)
-* **Operating Systems & Scripting:** Linux, Bash, AWS CLI
-* **Web & Networking:** Nginx, CIDR Subnetting, Security Groups, Route Tables, Internet Gateways
-* **Documentation & Architecture:** Markdown, Draw.io / Mermaid
 
-## Engineering Standards Applied
-* **Security First:** Root and IAM MFA enabled, least-privilege group policies, SSH restricted to administrator IP, and S3 versioning with read-only bucket policies.
-* **Credential Hygiene:** Private keys (`.pem`, `.key`) and environment secrets are strictly excluded via `.gitignore`; account identifiers are redacted from all visual documentation.
-* **Cost Discipline:** Architectures are designed to be Free Tier-compliant, modeled with the AWS Pricing Calculator, and torn down after verification to prevent idle compute charges.
+- **OS & Scripting:** Ubuntu Linux, Bash
+- **Cloud & IaC:** AWS (IAM, VPC, EC2, S3, CloudWatch), Terraform
+- **Containers:** Docker Engine, Docker Compose, Docker Hub, Nginx
+- **CI/CD & Version Control:** Git, GitHub, GitHub Actions
+
+---
 
 ## Author
-**Sujal Surani** 
+
+**Sujal Surani**  
