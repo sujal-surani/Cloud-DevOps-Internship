@@ -34,9 +34,3 @@ git push origin main
 3. Monitor execution under the **GitHub Actions** tab.
 4. Verify the live application at `http://<EC2_PUBLIC_IP>`.
 
-## 4. Rollback Procedure
-If a newly deployed container introduces a bug, SSH into EC2 and run `scripts/rollback.sh` to restore the `:previous` image tagged automatically before deployment:
-
-```bash
-./rollback.sh <DOCKER_USERNAME>
-```

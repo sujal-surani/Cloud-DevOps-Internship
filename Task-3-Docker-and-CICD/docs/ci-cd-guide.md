@@ -16,9 +16,8 @@ Every push to the `main` branch (or manual trigger via `workflow_dispatch`) exec
 Runs only if `validate-build-push` succeeds (`needs: validate-build-push`).
 1. **SSH Connection:** Connects to the AWS EC2 Ubuntu instance via `appleboy/ssh-action@v1.0.3`.
 2. **Pull Latest Image:** Downloads `<DOCKER_USERNAME>/employee-web:latest`.
-3. **Rollback Backup:** Tags the currently running container image as `:previous` before stopping and removing it.
-4. **Start Updated Container:** Launches `employee-web` on port `80` with `--restart unless-stopped`.
-5. **Verification:** Prints active container status (`docker ps`) to the GitHub Actions log.
+3. **Start Updated Container:** Launches `employee-web` on port `80` with `--restart unless-stopped`.
+4. **Verification:** Prints active container status (`docker ps`) to the GitHub Actions log.
 
 ## Security & GitHub Secrets
 All sensitive credentials are stored in **Repository Settings → Secrets and variables → Actions** and never committed to Git:

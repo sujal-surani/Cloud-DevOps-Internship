@@ -12,7 +12,7 @@ Transform a manually deployed web application into an automated, containerized d
 ---
 
 ## 2. Architecture Overview
-![CI/CD & AWS EC2 Deployment Architecture](diagrams/architecture-diagram.jpg)
+![CI/CD & AWS EC2 Deployment Architecture](diagrams/architecture-diagram.png)
 
 1. **Developer** pushes code updates to the `main` branch of the GitHub repository.
 2. **GitHub Actions (`validate-build-push`)** validates application files, builds the `nginx:alpine`-based Docker image, and pushes both `:latest` and `:<github.sha>` tags to **Docker Hub**.
@@ -92,11 +92,6 @@ docker compose -f docker/docker-compose.yml up -d --build
 
 ### Trigger Automated Deployment
 Push any change under `Task-3-Docker-and-CICD/app/` or `Task-3-Docker-and-CICD/docker/` to `main`, or trigger manually from the **Actions** tab (`workflow_dispatch`).
-
-### Rollback on EC2
-```bash
-./scripts/rollback.sh sujalsurani
-```
 
 ---
 
