@@ -38,8 +38,8 @@ jobs:
           file: ./Task-3-Docker-and-CICD/docker/Dockerfile
           push: true
           tags: |
-            ${{ secrets.DOCKER_USERNAME }}/employee-app:latest
-            ${{ secrets.DOCKER_USERNAME }}/employee-app:${{ github.sha }}
+            ${{ secrets.DOCKER_USERNAME }}/employee-web:latest
+            ${{ secrets.DOCKER_USERNAME }}/employee-web:${{ github.sha }}
 
   deploy-to-ec2:
     needs: validate-build-push
